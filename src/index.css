@@ -1,0 +1,1871 @@
+/* =========================================================
+   GLOBAL
+========================================================= */
+
+* {
+    box-sizing: border-box;
+}
+
+html,
+body {
+    font-family: "Alegreya Sans SC", sans-serif;
+    margin: 0;
+    padding: 0;
+    background-color: #fff7ed;
+}
+
+body {
+    -ms-overflow-style: none;
+    scrollbar-width: none;
+}
+
+body::-webkit-scrollbar {
+    display: none;
+}
+
+a {
+    text-decoration: unset;
+    color: unset;
+}
+
+img {
+    max-width: 100%;
+}
+
+button,
+input,
+select,
+textarea {
+    font-family: inherit;
+}
+
+.site-wrapper {
+    min-height: 100vh;
+    display: flex;
+    flex-direction: column;
+}
+
+main {
+    flex: 1;
+}
+
+
+/* =========================================================
+   HEADER / NAVIGATION
+========================================================= */
+
+header {
+    min-height: 110px;
+    display: flex;
+    align-items: center;
+    padding: 10px 26px;
+    gap: 10px;
+}
+
+header .site-logo {
+    color: black;
+    margin-right: auto;
+    text-transform: uppercase;
+    font-weight: 900;
+    font-size: 25px;
+    white-space: nowrap;
+    
+}
+
+header a {
+    text-decoration: none;
+    color: #4d4d4d;
+    font-weight: 700;
+    font-size: 25px;
+    padding: 5px 20px;
+}
+
+header a:hover {
+    color: #161616;
+    text-decoration: underline;
+}
+
+header .login-link {
+    display: inline-flex;
+    align-items: center;
+}
+
+nav {
+    display: flex;
+    align-items: center;
+    flex-wrap: wrap;
+}
+
+
+/* =========================================================
+   FOOTER
+========================================================= */
+
+footer {
+    background-color: #161616;
+    color: #aaaaaa;
+    min-height: 74px;
+    padding: 15px 20px;
+    font-size: 1.4rem;
+    display: flex;
+    flex-shrink: 0;
+    justify-content: center;
+    align-items: center;
+    font-weight: 500;
+    text-align: center;
+}
+
+
+/* =========================================================
+   BUTTONS
+========================================================= */
+
+.link-button {
+    display: inline-block;
+    text-align: center;
+    text-decoration: none;
+    border: none;
+    padding: 0.75rem 1.375rem;
+    color: initial;
+    font-weight: 700;
+    border-radius: 5px;
+    cursor: pointer;
+    transition: transform 0.1s ease-in-out;
+}
+
+.link-button:hover {
+    transform: translate(1px, 1px);
+}
+
+.back-button {
+    display: block;
+    color: black;
+    text-decoration: none;
+    margin-left: 26px;
+}
+
+.back-button span:hover {
+    text-decoration: underline;
+}
+
+
+/* =========================================================
+   HOME PAGE
+========================================================= */
+
+.home-container {
+    background:
+        linear-gradient(
+            0deg,
+            rgba(0, 0, 0, 0.46),
+            rgba(0, 0, 0, 0.46)
+        ),
+        url("./assets/images/home-hero.png") no-repeat center center;
+
+    background-size: cover;
+    min-height: 90vh;
+    color: white;
+    padding: 45px 23px;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+}
+
+.home-container h1 {
+    font-weight: 700;
+    font-size: clamp(2rem, 4vw, 3rem);
+    line-height: 1.2;
+    margin: 0;
+    max-width: 800px;
+}
+
+.home-container p {
+    line-height: 1.6;
+    font-size: clamp(1.15rem, 2vw, 1.5rem);
+    max-width: 750px;
+}
+
+.home-container a {
+    display: inline-block;
+    text-align: center;
+    text-decoration: none;
+    background-color: #ff8c38;
+    border: none;
+    width: 100%;
+    max-width: 500px;
+    margin-top: 40px;
+    padding-block: 0.75rem;
+    color: white;
+    font-weight: 700;
+    font-size: 1.2rem;
+    border-radius: 5px;
+    cursor: pointer;
+    transition: transform 0.1s ease-in-out;
+}
+
+
+/* =========================================================
+   ABOUT PAGE
+========================================================= */
+
+.about-hero-image {
+    width: 100%;
+    height: clamp(350px, 60vw, 800px);
+    object-fit: cover;
+    object-position: center top;
+    display: block;
+}
+
+.about-page-content {
+    padding-inline: 23px;
+    color: #161616;
+    margin-bottom: 55px;
+    max-width: 1000px;
+    margin-inline: auto;
+}
+
+.about-page-content h1 {
+    line-height: 1.3;
+    font-size: clamp(1.5rem, 3vw, 2.2rem);
+    text-align: center;
+}
+
+.about-page-content p {
+    line-height: 1.6;
+    font-size: clamp(1.05rem, 2vw, 1.2rem);
+    text-align: center;
+    color: #4d4d4d;
+}
+
+.about-page-cta {
+    background-color: #ff8c38;
+    color: #161616;
+    padding: 0 32px 32px;
+    margin-inline: 27px;
+    margin-bottom: 55px;
+    border-radius: 5px;
+}
+
+.about-page-cta h2 {
+    margin: 0;
+    padding-block: 37px;
+}
+
+.about-page-cta .link-button {
+    background-color: #161616;
+    color: white;
+    border-radius: 10px;
+}
+
+
+/* =========================================================
+   LOGIN PAGE
+========================================================= */
+
+.login-page {
+    min-height: 90vh;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    padding: 50px 20px;
+}
+
+.login-container {
+    width: 100%;
+    max-width: 650px;
+    padding: 50px 60px;
+    margin-inline: auto;
+    background-color: #ffffff;
+    border: 1px solid #e5e7eb;
+    border-radius: 12px;
+    box-shadow: 0 4px 15px rgba(0, 0, 0, 0.08);
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+}
+
+.login-container h1 {
+    margin: 0 0 30px;
+    text-align: center;
+}
+
+.login-form {
+    display: flex;
+    flex-direction: column;
+    width: 100%;
+    max-width: 500px;
+}
+
+.login-form > input {
+    border: 1px solid rgba(209, 213, 219);
+    height: 40px;
+    text-indent: 10px;
+    font-family: "Alegreya Sans SC", sans-serif;
+    box-shadow: 0 1px 2px rgba(0, 0, 0, 0.05);
+    font-weight: 400;
+}
+
+.login-form > input:focus {
+    outline: none;
+}
+
+.login-form > input:first-of-type {
+    border-radius: 6px 6px 0 0;
+}
+
+.login-form > input:last-of-type {
+    border-radius: 0 0 6px 6px;
+    border-top: none;
+}
+
+.login-form > button {
+    background-color: #ff8c38;
+    border: none;
+    border-radius: 6px;
+    height: 55px;
+    margin-top: 22px;
+    color: white;
+    font-family: inherit;
+    cursor: pointer;
+}
+
+.login-form > button:disabled {
+    background-color: #aaaaaa;
+    cursor: not-allowed;
+}
+
+.login-error {
+    color: red;
+    text-align: center;
+}
+
+
+/* =========================================================
+   VAN LIST
+========================================================= */
+
+.van-list-container {
+    padding-inline: 40px;
+    margin-bottom: 16px;
+}
+
+.van-list-filter-buttons {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 10px;
+}
+
+.van-list-filter-buttons > a {
+    margin-right: 5px;
+}
+
+.van-list {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 34px;
+    margin-top: 57px;
+}
+
+.van-title a {
+    color: #161616;
+    text-decoration: none;
+}
+
+.van-image-container {
+    width: 100%;
+    aspect-ratio: 4 / 3;
+    overflow: hidden;
+    border-radius: 8px;
+}
+
+.van-image-container img {
+    width: 100%;
+    height: 100%;
+    display: block;
+    object-fit: cover;
+}
+
+.van-list-container button {
+    margin-right: 20px;
+    cursor: pointer;
+}
+
+.van-type {
+    min-height: 34px;
+    padding: 6px 12px;
+    font-style: normal;
+    font-weight: 500;
+    border: none;
+    border-radius: 5px;
+    background-color: #ffead0;
+    color: #4d4d4d;
+    transition: 200ms all cubic-bezier(0.4, 0, 0.2, 1);
+    cursor: pointer;
+}
+
+.van-type:hover {
+    color: #ffead0;
+}
+
+.van-type:focus {
+    outline: none;
+}
+
+.van-type.selected {
+    color: #ffead0;
+}
+
+.van-type.simple:hover,
+.van-type.simple.selected {
+    background-color: #e17654;
+}
+
+.van-type.rugged:hover,
+.van-type.rugged.selected {
+    background-color: #115e59;
+}
+
+.van-type.luxury:hover,
+.van-type.luxury.selected {
+    background-color: #161616;
+}
+
+.van-type.clear-filters {
+    margin-left: 0;
+    height: 34px;
+    padding: 6px 20px;
+    font-style: normal;
+    font-weight: 500;
+    border: none;
+    border-radius: 5px;
+    text-decoration: underline;
+    background-color: transparent;
+    color: #4d4d4d;
+}
+
+i[class*="van-type-"] {
+    padding: 7px 14px;
+}
+
+
+/* =========================================================
+   VAN DETAILS
+========================================================= */
+
+.van-detail-container {
+    padding-inline: 30px;
+}
+
+.van-detail-container .back-button {
+    color: black;
+    text-decoration: none;
+}
+
+.van-detail-container .back-button span {
+    text-decoration: underline;
+}
+
+.van-detail {
+    display: flex;
+    flex-direction: column;
+    color: #161616;
+    max-width: 1000px;
+    margin-inline: auto;
+}
+
+.van-detail img {
+    border-radius: 5px;
+    margin-block: 47px;
+    width: 100%;
+    max-height: 600px;
+    object-fit: cover;
+}
+
+.van-detail h2 {
+    font-size: clamp(1.7rem, 4vw, 2rem);
+    margin-bottom: 10px;
+}
+
+.van-detail > i {
+    align-self: flex-start;
+}
+
+.van-detail .van-price {
+    font-size: 1.25rem;
+    margin-bottom: 10px;
+}
+
+.van-detail .van-price span {
+    font-weight: 700;
+    font-size: 1.5rem;
+}
+
+.van-detail .link-button {
+    background-color: #ff8c38;
+    color: white;
+    font-size: 1.125rem;
+    margin-bottom: 20px;
+}
+
+
+/* =========================================================
+   HOST NAV
+========================================================= */
+
+.host-nav {
+    display: flex;
+    flex-wrap: wrap;
+    margin-bottom: 30px;
+    gap: 5px;
+}
+
+.host-nav a {
+    text-decoration: none;
+    color: #4d4d4d;
+    font-weight: 500;
+    padding: 5px 20px;
+}
+
+.host-nav a:hover {
+    color: #161616;
+    text-decoration: underline;
+    font-weight: 600;
+}
+
+
+/* =========================================================
+   HOST VANS
+========================================================= */
+
+.host-van-link-wrapper {
+    color: unset;
+    text-decoration: unset;
+}
+
+.host-vans-list {
+    padding-inline: 26px;
+}
+
+.host-vans-title {
+    padding-inline: 26px;
+}
+
+.host-van-single {
+    display: flex;
+    align-items: center;
+    background-color: white;
+    margin-bottom: 15px;
+    padding: 18px 24px;
+    border-radius: 5px;
+}
+
+.host-van-single > img {
+    width: 70px;
+    height: 70px;
+    object-fit: cover;
+    border-radius: 5px;
+    margin-right: 17px;
+}
+
+.host-van-info {
+    margin-right: auto;
+    min-width: 0;
+}
+
+.hot-van-info h3 {
+    font-size: 1.25rem;
+    font-weight: 700;
+    margin-block: 10px;
+}
+
+.host-van-info p {
+    margin-block: 10px;
+}
+
+
+/* =========================================================
+   HOST VAN DETAIL
+========================================================= */
+
+.host-van-detail-layout-container {
+    background-color: white;
+    padding: 24px;
+    margin: 30px 26px;
+    border-radius: 5px;
+}
+
+.host-van-detail {
+    display: flex;
+    align-items: center;
+}
+
+.host-van-detail > img {
+    width: 200px;
+    height: 200px;
+    object-fit: cover;
+    border-radius: 5px;
+    margin-right: 30px;
+}
+
+.host-van-detail-info-text h3 {
+    margin-top: 24px;
+    margin-bottom: 10px;
+    font-size: 1.5rem;
+    font-weight: 700;
+}
+
+.host-van-detail-info-text h4 {
+    font-size: 1.25rem;
+    margin-block: 0;
+}
+
+.host-van-detail-nav {
+    display: flex;
+    flex-wrap: wrap;
+    margin-block: 25px;
+    gap: 5px;
+}
+
+.host-van-detail-nav a {
+    text-decoration: none;
+    color: #4d4d4d;
+    font-weight: 500;
+    padding: 5px 20px;
+}
+
+.host-van-detail-nav a:hover {
+    color: #161616;
+    text-decoration: underline;
+    font-weight: 600;
+}
+
+.host-van-detail-nav a:first-of-type {
+    text-decoration: none;
+    color: #4d4d4d;
+    font-weight: 500;
+    padding: 5px 20px;
+    margin-left: -15px;
+}
+
+.host-van-detail-info > h4 {
+    font-weight: 700;
+    font-size: 14px;
+    line-height: 21px;
+}
+
+.host-van-detail-info > h4 > span {
+    font-weight: 500;
+}
+
+.host-van-price {
+    font-size: 24px;
+    font-weight: 500;
+}
+
+.host-van-price > span {
+    font-size: 16px;
+    color: #4d4d4d;
+}
+
+.host-van-detail-image {
+    width: 100px;
+    height: 100px;
+    object-fit: cover;
+    border-radius: 5px;
+}
+
+
+/* =========================================================
+   NOT FOUND
+========================================================= */
+
+.not-found-container {
+    padding-inline: 26px;
+}
+
+.not-found-container .link-button {
+    width: 100%;
+    background-color: #161616;
+    color: white;
+}
+
+
+/* =========================================================
+   HOST DASHBOARD
+========================================================= */
+
+.host-dashboard-earnings {
+    background-color: #ffead0;
+    padding: 37px 26px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 30px;
+}
+
+.info {
+    display: flex;
+    flex-direction: column !important;
+    gap: 20px;
+}
+
+.host-dashboard-earnings > .info > h1 {
+    font-size: clamp(28px, 4vw, 36px);
+    color: #161616;
+}
+
+.host-dashboard-earnings > .info > p {
+    color: #4d4d4d;
+    margin: 0;
+}
+
+.host-dashboard-earnings > .info > p > span {
+    text-decoration: underline;
+    display: inline-block;
+    font-weight: bold;
+    margin-left: 10px;
+}
+
+.host-dashboard-earnings > .info > h2 {
+    margin: 0;
+    font-size: clamp(30px, 4vw, 38px);
+    color: #161616;
+    font-weight: 900;
+}
+
+.host-dashboard-reviews {
+    background-color: #ffddb2;
+    padding: 25px 26px;
+    display: flex;
+    align-items: center;
+    flex-wrap: wrap;
+}
+
+.host-dashboard-reviews > h2 {
+    margin: 0;
+}
+
+.host-dashboard-reviews .star {
+    color: #ff8c38;
+    margin-left: 15px;
+    font-size: 25px;
+}
+
+.host-dashboard-reviews p {
+    margin-left: 5px;
+    font-size: 25px;
+    color: #4d4d4d;
+    margin-right: auto;
+}
+
+.host-dashboard-reviews p > span {
+    font-weight: bold;
+    color: #161616;
+}
+
+.host-dashboard-vans {
+    padding: 38px 26px;
+}
+
+.host-dashboard-vans > .top {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 20px;
+}
+
+
+/* =========================================================
+   HOST INCOME
+========================================================= */
+
+.host-income {
+    padding-inline: 26px;
+    color: #161616;
+    display: flex;
+    flex-direction: column;
+}
+
+.host-income > p {
+    color: #4d4d4d;
+}
+
+.host-income > p span {
+    text-decoration: underline;
+    font-weight: bold;
+}
+
+.host-income > h2 {
+    font-size: clamp(30px, 4vw, 38px);
+    color: #161616;
+    font-weight: 900;
+}
+
+img.graph {
+    width: 100%;
+    max-width: 500px;
+}
+
+.host-income .info-header > p {
+    color: #4d4d4d;
+}
+
+.host-income .info-header > p span {
+    text-decoration: underline;
+    font-weight: bold;
+}
+
+.host-income .info-header > h3 {
+    font-weight: 700;
+    font-size: 24px;
+    margin-top: 60px;
+}
+
+.host-income .transaction {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 25px;
+    background-color: white;
+    margin-bottom: 31px;
+    padding: 35px 29px;
+    border-radius: 6px;
+}
+
+.host-income .transaction > h3 {
+    font-size: clamp(26px, 4vw, 36px);
+    font-weight: 600;
+    margin: 0;
+    flex-shrink: 0;
+}
+
+.host-income .transaction > p {
+    font-weight: 500;
+    font-size: 20px;
+    color: #4d4d4d;
+    margin: 0;
+    text-align: right;
+}
+
+
+/* =========================================================
+   HOST REVIEWS
+========================================================= */
+
+.host-reviews {
+    padding-inline: 30px;
+}
+
+.rating-summary {
+    display: grid;
+    grid-template-columns: 180px minmax(0, 1fr);
+    gap: 3rem;
+    padding-top: 1.5rem;
+    border-top: 1px solid #eeeeee;
+}
+
+.top-text {
+    display: flex;
+    flex-direction: row;
+    gap: 10px;
+    flex-wrap: wrap;
+}
+
+.top-text h2 {
+    margin: 0;
+    font-size: 1.5rem;
+    color: #161616;
+}
+
+.top-text p {
+    margin-left: 10px;
+    margin-top: 6px;
+    color: #717171;
+    font-size: 0.85rem;
+}
+
+
+/* =========================================================
+   AVERAGE RATING
+========================================================= */
+
+.average-rating {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    border-right: 1px solid #eeeeee;
+    padding-right: 2rem;
+}
+
+.average-rating h1 {
+    margin: 0;
+    font-size: 3.5rem;
+    line-height: 1;
+    font-weight: 700;
+    color: #161616;
+}
+
+.rating-stars {
+    display: flex;
+    gap: 4px;
+    margin: 0.75rem 0;
+}
+
+.rating-stars .review-star {
+    color: #ffb400;
+    font-size: 1.15rem;
+}
+
+.average-rating p {
+    margin: 0;
+    color: #717171;
+    font-size: 0.85rem;
+}
+
+
+/* =========================================================
+   RATING BREAKDOWN
+========================================================= */
+
+.rating-breakdown {
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    gap: 0.65rem;
+    max-width: 500px;
+    width: 100%;
+}
+
+.rating-row {
+    display: grid;
+    grid-template-columns: 15px 18px minmax(80px, 1fr) 45px;
+    align-items: center;
+    gap: 8px;
+}
+
+.rating-number {
+    font-size: 1.5rem;
+    font-weight: 600;
+    text-align: right;
+}
+
+.small-star {
+    color: #ffb400;
+    font-size: 1.25rem;
+}
+
+.rating-bar {
+    height: 10px;
+    background: #eeeeee;
+    border-radius: 20px;
+    overflow: hidden;
+}
+
+.rating-bar-fill {
+    height: 100%;
+    background: #ffb400;
+    border-radius: 20px;
+    transition: width 0.4s ease;
+}
+
+.rating-percentage {
+    color: #717171;
+    font-size: 1.25rem;
+    text-align: right;
+}
+
+
+/* =========================================================
+   REVIEWS LIST
+========================================================= */
+
+.reviews {
+    display: flex;
+    flex-direction: column;
+    gap: 1.5rem;
+    margin-top: 2rem;
+}
+
+.reviews h3 {
+    margin: 0;
+    font-size: 1.5rem;
+    color: #161616;
+    font-weight: 700;
+}
+
+.review-stars {
+    display: flex;
+    gap: 4px;
+    margin-bottom: 0.5rem;
+}
+
+.review-star {
+    color: #ffb400;
+    font-size: 1.15rem;
+}
+
+.reviews-list hr {
+    margin-bottom: 1.5rem;
+    color: #eeeeee;
+}
+
+.review-info {
+    display: flex;
+    flex-direction: row;
+    align-items: center;
+    gap: 1rem;
+    flex-wrap: wrap;
+}
+
+.name {
+    font-size: 1.25rem;
+    font-weight: 700;
+    color: #161616;
+}
+
+.date {
+    font-size: 0.85rem;
+    color: #717171;
+    font-weight: 500;
+}
+
+.review-text {
+    font-size: 1.4rem;
+    color: #161616;
+    line-height: 1.5;
+    overflow-wrap: anywhere;
+}
+
+
+/* =========================================================
+   REVIEW FORM
+========================================================= */
+
+.review-form {
+    width: min(680px, calc(100% - 40px));
+    margin: 55px auto;
+    padding: 40px;
+    background: #ffffff;
+    border-radius: 16px;
+    box-shadow: 0 12px 35px rgba(0, 0, 0, 0.08);
+}
+
+.review-form h1 {
+    margin: 0 0 8px;
+    font-size: clamp(27px, 4vw, 32px);
+    color: #161616;
+}
+
+.review-form h1::after {
+    content: " ";
+    display: block;
+    width: 55px;
+    height: 4px;
+    margin-top: 12px;
+    background: #ff8c38;
+    border-radius: 10px;
+}
+
+.review-form form {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+    margin-top: 30px;
+}
+
+.review-form label {
+    margin-top: 14px;
+    font-weight: 700;
+    color: #333;
+}
+
+.review-form select,
+.review-form textarea {
+    width: 100%;
+    border: 1px solid #ddd;
+    border-radius: 10px;
+    background: #fffaf5;
+    font: inherit;
+    color: #333;
+    outline: none;
+    transition: 0.2s ease;
+}
+
+.review-form select {
+    height: 50px;
+    padding: 0 14px;
+    cursor: pointer;
+}
+
+.review-form textarea {
+    min-height: 160px;
+    padding: 15px;
+    line-height: 1.6;
+    resize: vertical;
+}
+
+.review-form select:focus,
+.review-form textarea:focus {
+    border-color: #ff8c38;
+    background: #fff;
+    box-shadow: 0 0 0 3px rgba(255, 140, 56, 0.12);
+}
+
+.review-form textarea::placeholder {
+    color: #999;
+}
+
+.review-form button {
+    margin-top: 18px;
+    padding: 15px 20px;
+    border: none;
+    border-radius: 10px;
+    background: #ff8c38;
+    color: #fff;
+    font: inherit;
+    font-weight: 700;
+    cursor: pointer;
+    transition: 0.2s ease;
+}
+
+.review-form button:hover {
+    background: #e97824;
+    transform: translateY(-1px);
+}
+
+.review-form button:disabled {
+    opacity: 0.6;
+    cursor: not-allowed;
+    transform: none;
+}
+
+
+/* =========================================================
+   BOOKING PAGE
+========================================================= */
+
+.booking-page {
+    width: min(680px, calc(100% - 40px));
+    margin: 55px auto;
+    padding: 40px;
+    background: #ffffff;
+    border-radius: 16px;
+    box-shadow: 0 12px 35px rgba(0, 0, 0, 0.08);
+}
+
+.booking-page h1 {
+    margin: 0;
+    font-size: clamp(27px, 4vw, 32px);
+    color: #161616;
+}
+
+.booking-page > p {
+    margin: 8px 0 30px;
+    color: #666;
+    font-size: 18px;
+}
+
+.booking-page form {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+}
+
+.booking-page label {
+    margin-top: 12px;
+    font-weight: 700;
+    color: #333;
+}
+
+.booking-page input {
+    width: 100%;
+    height: 52px;
+    padding: 0 14px;
+    border: 1px solid #ddd;
+    border-radius: 10px;
+    background: #fffaf5;
+    color: #333;
+    font: inherit;
+    outline: none;
+    cursor: pointer;
+    transition: 0.2s ease;
+}
+
+.booking-page input:focus {
+    border-color: #ff8c38;
+    background: #fff;
+    box-shadow: 0 0 0 3px rgba(255, 140, 56, 0.12);
+}
+
+
+/* TOTAL PRICE */
+
+.booking-page form > p {
+    margin: 22px 0 5px;
+    padding: 18px 20px;
+    background: #fff7ed;
+    border: 1px solid #ffd9b5;
+    border-radius: 10px;
+    color: #333;
+    font-size: 19px;
+    font-weight: 700;
+}
+
+.booking-page button {
+    margin-top: 12px;
+    padding: 15px 20px;
+    border: none;
+    border-radius: 10px;
+    background: #ff8c38;
+    color: #fff;
+    font: inherit;
+    font-weight: 700;
+    cursor: pointer;
+    transition: 0.2s ease;
+}
+
+.booking-page button:hover {
+    background: #e97824;
+    transform: translateY(-1px);
+}
+
+.booking-page button:disabled {
+    opacity: 0.6;
+    cursor: not-allowed;
+    transform: none;
+}
+
+
+/* =========================================================
+   DATE INPUT
+========================================================= */
+
+.booking-page input[type="date"] {
+    width: 100%;
+    height: 52px;
+    padding: 0 14px;
+    border: 1px solid #ddd;
+    border-radius: 10px;
+    background: #fffaf5;
+    color: #333;
+    font: inherit;
+    outline: none;
+    cursor: pointer;
+}
+
+.booking-page input[type="date"]::-webkit-calendar-picker-indicator {
+    cursor: pointer;
+    opacity: 0.7;
+    padding: 5px;
+}
+
+.booking-page input[type="date"]::-webkit-calendar-picker-indicator:hover {
+    opacity: 1;
+}
+
+.booking-page input[type="date"]:focus {
+    border-color: #ff8c38;
+    box-shadow: 0 0 0 3px rgba(255, 140, 56, 0.12);
+}
+
+
+/* =========================================================
+   TABLET
+   901px - 1100px
+========================================================= */
+
+@media (max-width: 1100px) {
+
+    header a {
+        font-size: 21px;
+        padding-inline: 14px;
+    }
+
+    .van-list {
+        gap: 24px;
+    }
+
+    .host-van-detail > img {
+        width: 170px;
+        height: 170px;
+    }
+
+    .rating-summary {
+        gap: 2rem;
+    }
+}
+
+
+/* =========================================================
+   TABLET
+   601px - 900px
+========================================================= */
+
+@media (max-width: 900px) {
+
+    header {
+        min-height: 90px;
+        padding-inline: 20px;
+    }
+
+    header .site-logo {
+        font-size: 22px;
+    }
+
+    header a {
+        font-size: 20px;
+        padding-inline: 10px;
+    }
+
+    .home-container {
+        min-height: 80vh;
+        padding: 40px 30px;
+    }
+
+    .about-hero-image {
+        height: 500px;
+    }
+
+    .van-list-container {
+        padding-inline: 25px;
+    }
+
+    .van-list {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        gap: 20px;
+        margin-top: 40px;
+    }
+
+    .host-van-detail {
+        align-items: flex-start;
+    }
+
+    .host-van-detail > img {
+        width: 150px;
+        height: 150px;
+        margin-right: 20px;
+    }
+
+    .host-dashboard-earnings {
+        padding: 30px 25px;
+    }
+
+    .host-dashboard-reviews {
+        padding: 20px 25px;
+    }
+
+    .host-dashboard-reviews p {
+        font-size: 21px;
+    }
+
+    .rating-summary {
+        grid-template-columns: 150px minmax(0, 1fr);
+        gap: 1.5rem;
+    }
+
+    .average-rating {
+        padding-right: 1.5rem;
+    }
+
+    .average-rating h1 {
+        font-size: 3rem;
+    }
+}
+
+
+/* =========================================================
+   MOBILE
+   600px AND BELOW
+========================================================= */
+
+@media (max-width: 600px) {
+
+    /* ---------- HEADER ---------- */
+
+    header {
+        min-height: auto;
+        padding: 18px 16px;
+        flex-wrap: wrap;
+        gap: 12px;
+    }
+
+    header .site-logo {
+        width: 100%;
+        margin-right: 0;
+        font-size: 23px;
+    }
+
+    header nav {
+        width: 100%;
+        justify-content: space-between;
+    }
+
+    header a {
+        font-size: 18px;
+        padding: 5px 7px;
+    }
+
+
+    /* ---------- FOOTER ---------- */
+
+    footer {
+        min-height: 65px;
+        font-size: 1.1rem;
+        padding-inline: 15px;
+    }
+
+
+    /* ---------- HOME ---------- */
+
+    .home-container {
+        min-height: calc(100vh - 100px);
+        padding: 35px 20px;
+    }
+
+    .home-container h1 {
+        font-size: 2rem;
+        line-height: 1.2;
+    }
+
+    .home-container p {
+        font-size: 1.15rem;
+        line-height: 1.5;
+    }
+
+    .home-container a {
+        max-width: none;
+        margin-top: 25px;
+    }
+
+
+    /* ---------- ABOUT ---------- */
+
+    .about-hero-image {
+        height: 400px;
+    }
+
+    .about-page-content {
+        padding-inline: 18px;
+        margin-bottom: 35px;
+    }
+
+    .about-page-content h1 {
+        font-size: 1.5rem;
+    }
+
+    .about-page-content p {
+        font-size: 1.05rem;
+        line-height: 1.5;
+    }
+
+    .about-page-cta {
+        margin-inline: 15px;
+        margin-bottom: 35px;
+        padding-inline: 20px;
+    }
+
+    .about-page-cta h2 {
+        font-size: 1.4rem;
+        padding-block: 25px;
+    }
+
+
+    /* ---------- LOGIN ---------- */
+
+    .login-page {
+        min-height: auto;
+        padding: 35px 15px;
+    }
+
+    .login-container {
+        padding: 35px 20px;
+    }
+
+    .login-container h1 {
+        font-size: 1.7rem;
+        margin-bottom: 25px;
+    }
+
+
+    /* ---------- VAN LIST ---------- */
+
+    .van-list-container {
+        padding-inline: 18px;
+    }
+
+    .van-list-filter-buttons {
+        gap: 8px;
+    }
+
+    .van-type {
+        font-size: 0.9rem;
+        padding: 6px 10px;
+    }
+
+    .van-type.clear-filters {
+        padding-inline: 10px;
+    }
+
+    .van-list {
+        grid-template-columns: 1fr;
+        gap: 28px;
+        margin-top: 35px;
+    }
+
+    .van-image-container {
+        aspect-ratio: 4 / 3;
+    }
+
+
+    /* ---------- VAN DETAILS ---------- */
+
+    .van-detail-container {
+        padding-inline: 18px;
+    }
+
+    .van-detail-container .back-button {
+        margin-left: 0;
+    }
+
+    .van-detail img {
+        margin-block: 30px;
+        max-height: 400px;
+    }
+
+    .van-detail h2 {
+        font-size: 1.8rem;
+    }
+
+    .van-detail .link-button {
+        width: 100%;
+    }
+
+
+    /* ---------- HOST NAV ---------- */
+
+    .host-nav {
+        margin-bottom: 20px;
+        padding-inline: 15px;
+        gap: 3px;
+    }
+
+    .host-nav a {
+        padding: 5px 10px;
+        font-size: 0.95rem;
+    }
+
+
+    /* ---------- HOST VANS ---------- */
+
+    .host-vans-list,
+    .host-vans-title {
+        padding-inline: 15px;
+    }
+
+    .host-van-single {
+        padding: 14px;
+    }
+
+    .host-van-single > img {
+        width: 60px;
+        height: 60px;
+        margin-right: 12px;
+    }
+
+    .host-van-info h3,
+    .hot-van-info h3 {
+        font-size: 1.1rem;
+    }
+
+
+    /* ---------- HOST VAN DETAIL ---------- */
+
+    .host-van-detail-layout-container {
+        padding: 18px;
+        margin: 20px 15px;
+    }
+
+    .host-van-detail {
+        flex-direction: column;
+        align-items: flex-start;
+    }
+
+    .host-van-detail > img {
+        width: 100%;
+        height: 220px;
+        margin-right: 0;
+        margin-bottom: 20px;
+    }
+
+    .host-van-detail-info-text h3 {
+        margin-top: 5px;
+    }
+
+    .host-van-detail-nav {
+        gap: 0;
+        margin-block: 20px;
+    }
+
+    .host-van-detail-nav a {
+        padding: 5px 10px;
+    }
+
+    .host-van-detail-nav a:first-of-type {
+        margin-left: -10px;
+    }
+
+
+    /* ---------- DASHBOARD ---------- */
+
+    .host-dashboard-earnings {
+        padding: 28px 18px;
+        flex-direction: column;
+        align-items: flex-start;
+        gap: 10px;
+    }
+
+    .host-dashboard-earnings > .info > h1 {
+        font-size: 30px;
+    }
+
+    .host-dashboard-earnings > .info > h2 {
+        font-size: 32px;
+    }
+
+    .host-dashboard-reviews {
+        padding: 20px 18px;
+    }
+
+    .host-dashboard-reviews .star {
+        margin-left: 8px;
+    }
+
+    .host-dashboard-reviews p {
+        font-size: 19px;
+        margin-right: 0;
+    }
+
+    .host-dashboard-vans {
+        padding: 30px 15px;
+    }
+
+    .host-dashboard-vans > .top {
+        align-items: flex-start;
+    }
+
+
+    /* ---------- INCOME ---------- */
+
+    .host-income {
+        padding-inline: 18px;
+    }
+
+    .host-income > h2 {
+        font-size: 32px;
+    }
+
+    .host-income .info-header > h3 {
+        margin-top: 40px;
+        font-size: 21px;
+    }
+
+    .host-income .transaction {
+        display: flex;
+        flex-direction: column;
+        align-items: flex-start;
+        gap: 6px;
+        padding: 20px 18px;
+        margin-bottom: 20px;
+    }
+
+    .host-income .transaction > h3 {
+        font-size: 27px;
+         line-height: 1.2;
+    }
+
+    .host-income .transaction > p {
+        font-size: 16px;
+        text-align: left;
+         margin: 0;
+        line-height: 1.4;
+    }
+
+
+    /* ---------- REVIEWS ---------- */
+
+    .host-reviews {
+        padding-inline: 18px;
+    }
+
+    .rating-summary {
+        grid-template-columns: 1fr;
+        gap: 1.5rem;
+    }
+
+    .average-rating {
+        border-right: none;
+        border-bottom: 1px solid #eeeeee;
+        padding-right: 0;
+        padding-bottom: 1.5rem;
+    }
+
+    .rating-breakdown {
+        max-width: 100%;
+    }
+
+    .rating-row {
+        grid-template-columns: 15px 18px minmax(60px, 1fr) 40px;
+        gap: 6px;
+    }
+
+    .rating-number {
+        font-size: 1.1rem;
+    }
+
+    .small-star {
+        font-size: 1rem;
+    }
+
+    .rating-percentage {
+        font-size: 1rem;
+    }
+
+    .review-text {
+        font-size: 1.15rem;
+    }
+
+    .review-info {
+        gap: 0.5rem;
+    }
+
+
+    /* ---------- REVIEW FORM ---------- */
+
+    .review-form,
+    .booking-page {
+        width: calc(100% - 24px);
+        margin: 30px auto;
+        padding: 25px 20px;
+        border-radius: 12px;
+    }
+
+    .review-form h1,
+    .booking-page h1 {
+        font-size: 27px;
+    }
+
+    .review-form textarea {
+        min-height: 140px;
+    }
+
+
+    /* ---------- BOOKING ---------- */
+
+    .booking-page > p {
+        font-size: 16px;
+        line-height: 1.5;
+    }
+
+    .booking-page input,
+    .booking-page input[type="date"] {
+        height: 50px;
+    }
+
+    .booking-page form > p {
+        font-size: 17px;
+        padding: 15px;
+    }
+}
+
+
+/* =========================================================
+   SMALL PHONES
+   400px AND BELOW
+========================================================= */
+
+@media (max-width: 400px) {
+
+    header {
+        padding-inline: 12px;
+    }
+
+    header .site-logo {
+        font-size: 21px;
+    }
+
+    header a {
+        font-size: 16px;
+        padding-inline: 5px;
+    }
+
+    .home-container {
+        padding-inline: 16px;
+    }
+
+    .home-container h1 {
+        font-size: 1.75rem;
+    }
+
+    .home-container p {
+        font-size: 1.05rem;
+    }
+
+    .about-hero-image {
+        height: 320px;
+    }
+
+    .about-page-cta {
+        margin-inline: 10px;
+    }
+
+    .van-list-container {
+        padding-inline: 14px;
+    }
+
+    .van-type {
+        font-size: 0.8rem;
+    }
+
+    .host-dashboard-vans {
+        padding-inline: 12px;
+    }
+
+    .host-van-single {
+        padding: 12px;
+    }
+
+    .host-van-single > img {
+        width: 55px;
+        height: 55px;
+        margin-right: 10px;
+    }
+
+    .host-van-info h3,
+    .hot-van-info h3 {
+        font-size: 1rem;
+    }
+
+    .host-income .transaction {
+        padding: 18px 14px;
+    }
+
+    .host-income .transaction > h3 {
+        font-size: 23px;
+    }
+
+    .host-income .transaction > p {
+        font-size: 14px;
+    }
+
+    .rating-row {
+        grid-template-columns: 12px 15px minmax(40px, 1fr) 35px;
+        gap: 4px;
+    }
+
+    .review-form,
+    .booking-page {
+        width: calc(100% - 16px);
+        padding: 22px 16px;
+    }
+}
