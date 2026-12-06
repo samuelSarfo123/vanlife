@@ -112,19 +112,24 @@ export default function Bookings() {
                     Start date
                 </label>
 
-                <input
+               <input
+                    id="booking-start-date"
                     type="date"
+                    autoComplete="off"
                     value={startDate}
                     onChange={(e) => setStartDate(e.target.value)}
                     required
                 />
+
 
                 <label>
                     End date
                 </label>
 
                 <input
+                    id="booking-end-date"
                     type="date"
+                    autoComplete="off"
                     value={endDate}
                     onChange={(e) => setEndDate(e.target.value)}
                     required
