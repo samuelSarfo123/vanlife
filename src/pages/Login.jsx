@@ -56,6 +56,7 @@ export default function Login() {
                     type="email"
                     placeholder="Email address"
                     value={loginFormData.email}
+                    autoComplete="username"
                 />
                 
                 <input 
@@ -64,6 +65,7 @@ export default function Login() {
                     type="password"
                     placeholder="Password"
                     value={loginFormData.password}
+                    autoComplete="current-password"
                 />
 
                 <button disabled={status === "submitting"}>
