@@ -4,7 +4,7 @@ import { loginUser } from "../api"
 
 export default function Login() {
     const [loginFormData, setLoginFormData] = React.useState({ email: "", password: ""})
-    const [status, setStatus] = React.useState("idel")
+    const [status, setStatus] = React.useState("idle")
     const [error, setError] = React.useState(null)
 
     const location = useLocation()
