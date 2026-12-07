@@ -1,5 +1,5 @@
 import React from "react"
-import { Link, useParams, useLocation } from "react-router-dom"
+import { Link, useParams } from "react-router-dom"
 import { getVan, getReviewsByVan } from "../../api"
 
  export default function VanDetails() {
@@ -8,7 +8,7 @@ import { getVan, getReviewsByVan } from "../../api"
     const [reviews, setReviews] = React.useState([])
     const [error, setError] = React.useState(null)
     const { id } = useParams()
-    const location = useLocation()
+    
 
     React.useEffect(() => {
         async function loadVans() {
@@ -36,16 +36,13 @@ import { getVan, getReviewsByVan } from "../../api"
         return <h1>There was an error: {error.message}</h1>
     }
 
-    const search = location.state?.search || "";
-    const type = location.state?.type || "all";
+    
     
     return (
         <div className="van-detail-container">
-            <Link
-                to={`..${search}`}
-                relative="path"
-                className="back-button"
-            >&larr; <span>Back to {type} vans</span></Link>
+            <Link to="/vans" className="back-button">
+              &larr; <span>Back to all vans</span>
+           </Link>
             
             {van && (
                 <div className="van-detail">

@@ -2,6 +2,23 @@ import React from "react"
 import { useNavigate, useParams } from "react-router-dom"
 import { getVan, createBooking } from "../../api"
 
+import DatePicker from "react-datepicker"
+import "react-datepicker/dist/react-datepicker.css"
+
+
+function toPickerDate(value) {
+    return value ? new Date(`${value}T00:00:00`) : null
+}
+
+function toBookingDate(date) {
+    if (!date) return ""
+
+    const year = date.getFullYear()
+    const month = String(date.getMonth() + 1).padStart(2, "0")
+    const day = String(date.getDate()).padStart(2, "0")
+    return `${year}-${month}-${day}`
+}
+
 export default function Bookings() {
     const { id } = useParams()
     const navigate = useNavigate() 
@@ -108,30 +125,30 @@ export default function Bookings() {
 
             <form onSubmit={handleBooking}>
 
-                <label>
-                    Start date
-                </label>
-
-               <input
+                <label htmlFor="booking-start-date">Start date</label>
+                <DatePicker
                     id="booking-start-date"
-                    type="date"
+                    selected={toPickerDate(startDate)}
+                    onChange={(date) => setStartDate(toBookingDate(date))}
+                    calendarClassName="booking-calendar"
+                    wrapperClassName="booking-date-field"
+                    dateFormat="MMM d, yyyy"
+                    placeholderText="Select start date"
                     autoComplete="off"
-                    value={startDate}
-                    onChange={(e) => setStartDate(e.target.value)}
                     required
                 />
 
 
-                <label>
-                    End date
-                </label>
-
-                <input
+                <label htmlFor="booking-end-date">End date</label>
+                <DatePicker
                     id="booking-end-date"
-                    type="date"
+                    selected={toPickerDate(endDate)}
+                    onChange={(date) => setEndDate(toBookingDate(date))}
+                    calendarClassName="booking-calendar"
+                    wrapperClassName="booking-date-field"
+                    dateFormat="MMM d, yyyy"
+                    placeholderText="Select end date"
                     autoComplete="off"
-                    value={endDate}
-                    onChange={(e) => setEndDate(e.target.value)}
                     required
                 />
 

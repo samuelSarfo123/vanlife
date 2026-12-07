@@ -51,7 +51,7 @@ export default function HostVanDetails() {
                         <img src={currentVan.imageUrl} />
                         <div className="host-van-detail-info-text">
                             <i
-                                className={`van-type van-type-${currentVan.type}`}
+                               className={`van-type van-type-${currentVan.type} ${currentVan.type} selected`}
                             >
                                 {currentVan.type}
                             </i>

@@ -538,7 +538,7 @@ i[class*="van-type-"] {
 ========================================================= */
 
 .host-van-link-wrapper {
-    color: unset;
+    color: inherit;
     text-decoration: unset;
 }
 
@@ -1884,4 +1884,73 @@ img.graph {
         width: calc(100% - 16px);
         padding: 22px 16px;
     }
+}
+
+/* Booking calendar */
+.booking-page .booking-date-field {
+    display: block;
+    width: 100%;
+}
+
+.booking-page .booking-calendar {
+    background: #fffaf5;
+    border: 1px solid #ffd9b5;
+    border-radius: 12px;
+    color: #333;
+    font-family: inherit;
+}
+
+.booking-page .booking-calendar .react-datepicker__header {
+    background: #fff0df;
+    border-bottom-color: #ffd9b5;
+    border-radius: 12px 12px 0 0;
+}
+
+.booking-page .booking-calendar .react-datepicker__day:not([aria-disabled="true"]):hover,
+.booking-page .booking-calendar .react-datepicker__day--keyboard-selected {
+    background: #ffdfc2;
+    color: #161616;
+}
+
+.booking-page .booking-calendar .react-datepicker__day--selected,
+.booking-page .booking-calendar .react-datepicker__day--selected:not([aria-disabled="true"]):hover {
+    background: #e97824;
+    color: #161616;
+}
+
+.booking-page .booking-calendar .react-datepicker__navigation {
+    margin: 0;
+    padding: 0;
+    border: 0;
+    border-radius: 8px;
+    background: transparent;
+    transform: none;
+}
+
+.booking-page .booking-calendar .react-datepicker__navigation:hover {
+    background: #ffdfc2;
+    transform: none;
+}
+
+.booking-page .booking-calendar .react-datepicker__navigation-icon::before {
+    border-color: #713b16;
+}
+
+.booking-page .booking-date-field .react-datepicker__input-container {
+    display: block;
+    width: 100%;
+}
+
+.booking-page .booking-date-field input {
+    box-sizing: border-box;
+}
+
+.booking-page .react-datepicker-popper {
+    z-index: 5;
+}
+
+.booking-page .booking-calendar .react-datepicker__navigation:focus-visible,
+.booking-page .booking-calendar .react-datepicker__day:focus-visible {
+    outline: 2px solid #713b16;
+    outline-offset: 1px;
 }
