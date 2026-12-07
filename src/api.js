@@ -14,7 +14,7 @@ import {
 
 
 const firebaseConfig = {
-  apiKey: "AIzaSyCZXglwiRFhrrH13uxbkTDW530ICJ_nYGI",
+  apiKey: import.meta.env.VITE_FIREBASE_API_KEY,
   authDomain: "vanlife-936d7.firebaseapp.com",
   projectId: "vanlife-936d7",
   storageBucket: "vanlife-936d7.firebasestorage.app",
