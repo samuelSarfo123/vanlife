@@ -8,7 +8,7 @@
 
 html,
 body {
-    font-family: "Alegreya Sans", sans-serif;;
+    font-family: "Alegreya Sans", sans-serif;
     margin: 0;
     padding: 0;
     background-color: #fff7ed;
@@ -739,6 +739,12 @@ i[class*="van-type-"] {
     display: flex;
     align-items: center;
     flex-wrap: wrap;
+}
+
+.host-dashboard-earnings > a,
+.host-dashboard-reviews > a,
+.host-dashboard-vans > .top > a {
+    text-decoration: underline;
 }
 
 .host-dashboard-reviews > h2 {
