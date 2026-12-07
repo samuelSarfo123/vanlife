@@ -1626,9 +1626,15 @@ img.graph {
 
     .host-dashboard-earnings {
         padding: 28px 18px;
-        flex-direction: column;
-        align-items: flex-start;
+        align-items: center;
         gap: 10px;
+    }
+
+    .host-dashboard-earnings > a,
+    .host-dashboard-reviews > a {
+        flex-shrink: 0;
+        margin-inline-start: auto;
+        white-space: nowrap;
     }
 
     .host-dashboard-earnings > .info > h1 {
@@ -1641,15 +1647,19 @@ img.graph {
 
     .host-dashboard-reviews {
         padding: 20px 18px;
+        flex-wrap: nowrap;
+        gap: 8px;
     }
 
     .host-dashboard-reviews .star {
-        margin-left: 8px;
+        flex-shrink: 0;
+        margin: 0;
     }
 
     .host-dashboard-reviews p {
+        flex-shrink: 0;
         font-size: 19px;
-        margin-right: 0;
+        margin: 0;
     }
 
     .host-dashboard-vans {
