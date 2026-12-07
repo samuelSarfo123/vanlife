@@ -61,21 +61,26 @@ export async function getHostVans() {
 // Handles user login by sending credentials to the API
 // and returning the user's login result.
 export async function loginUser(creds) {
-    const res = await fetch("/api/login",
-        { method: "post", body: JSON.stringify(creds) }
+    const res = await fetch(
+        creds ? "/api/login" : "/api/login/demo",
+        {
+            method: "POST",
+            body: creds ? JSON.stringify(creds) : undefined,
+        }
     )
+
     const data = await res.json()
 
     if (!res.ok) {
         throw {
             message: data.message,
             statusText: res.statusText,
-            status: res.status
+            status: res.status,
         }
     }
 
-    return data 
-} 
+    return data
+}
 
 // ===============================
 // BOOKINGS
